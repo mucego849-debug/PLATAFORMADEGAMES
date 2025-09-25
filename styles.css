@@ -1,0 +1,885 @@
+html, body {
+    background: #fff !important;
+    background-color: #fff !important;
+}
+#quiz-game,
+#quiz-game #quiz-start-screen,
+#quiz-game #quiz-theme-screen,
+#quiz-game .quiz-container {
+    border-radius: 0 !important;
+}
+/* Bordas vermelhas para toda a tela do quiz */
+#quiz-game,
+#quiz-game #quiz-start-screen,
+#quiz-game #quiz-theme-screen,
+#quiz-game .quiz-container {
+    border: 8px solid #E53935 !important;
+    box-sizing: border-box;
+}
+/* Fundo branco para toda a tela do quiz */
+#quiz-game {
+    background: #fff !important;
+    background-color: #fff !important;
+}
+/* Fundo branco para a área das perguntas do quiz */
+#quiz-game .quiz-container {
+    background: #fff !important;
+    background-color: #fff !important;
+}
+#quiz-game .quiz-container h2,
+#quiz-game .quiz-container #question-text,
+#quiz-game .quiz-container .options,
+#quiz-game .quiz-container #result {
+    background: #fff !important;
+    background-color: #fff !important;
+}
+/* Botão de replay do Jogo da Memória */
+#memory-replay-btn {
+    background-color: #00C3E3;
+    color: #fff;
+    border: none;
+    padding: 12px 28px;
+    border-radius: 10px;
+    cursor: pointer;
+    font-size: 1.1rem;
+    font-weight: bold;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.18);
+    transition: background 0.2s, transform 0.2s;
+    z-index: 30;
+}
+#memory-replay-btn:hover {
+    background-color: #0099b2;
+    transform: translateY(-2px) scale(1.04);
+}
+        /* Estilos globais e base */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        /* Estilos para que o layout ocupe a página inteira */
+        html, body {
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            background-color: #d3d3d3; /* Fundo cinza claro para a página */
+        }
+
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 0;
+            background: #bdbdbd;
+        }
+
+        .switch-container {
+            width: 100vw;
+            height: 100vh;
+            display: flex;
+            position: relative;
+            background: #fff;
+            border-radius: 0;
+            box-shadow: none;
+            padding: 20px;
+        }
+
+        /* Estilos dos Joy-Cons */
+        .joy-con-left {
+            width: 160px;
+            min-width: 120px;
+            background: linear-gradient(145deg, #bdbdbd, #888);
+            border-radius: 60px 0 0 60px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-around;
+            align-items: center;
+            box-shadow: inset -4px -4px 8px rgba(0,0,0,0.18),
+                        inset 4px 4px 8px rgba(255,255,255,0.13);
+            padding: 20px 0;
+            gap: 15px;
+        }
+
+        .joy-con-right {
+            width: 160px;
+            min-width: 120px;
+            background: linear-gradient(145deg, #bdbdbd, #888);
+            border-radius: 0 60px 60px 0;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-around;
+            align-items: center;
+            box-shadow: inset -4px -4px 8px rgba(0,0,0,0.18),
+                        inset 4px 4px 8px rgba(255,255,255,0.13);
+            padding: 20px 0;
+            gap: 15px;
+        }
+
+        /* Tela Principal do Switch */
+        .switch-screen {
+            flex: 1;
+            background: #fff url('MENU/fundocentral.jpeg') center center no-repeat;
+            background-size: cover;
+            display: flex;
+            flex-direction: column;
+            padding: 20px;
+            border: 10px solid #1a1a1a;
+            border-radius: 10px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* Estilos dos botões e controles */
+        .dpad-button, .action-button, .joy-con-button, .analog-stick, .home-button, .screenshot-button {
+            transition: transform 0.1s ease-in-out, box-shadow 0.1s ease-in-out;
+            box-shadow: 2px 2px 5px rgba(0,0,0,0.4);
+            cursor: pointer;
+        }
+
+        .dpad-button:active, .action-button:active, .joy-con-button:active, .analog-stick:active, .home-button:active, .screenshot-button:active {
+            transform: scale(0.95);
+            box-shadow: inset 2px 2px 5px rgba(0,0,0,0.6);
+        }
+
+        .dpad {
+            width: 100px;
+            height: 100px;
+            position: relative;
+        }
+        .dpad-button {
+            position: absolute;
+            width: 40px;
+            height: 40px;
+            background-color: #333;
+            color: white;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            border-radius: 5px;
+            font-size: 20px;
+        }
+        .dpad-up { top: 0; left: 30px; }
+        .dpad-right { right: 0; top: 30px; }
+        .dpad-left { left: 0; top: 30px; }
+        .dpad-down { bottom: 0; left: 30px; }
+
+        .action-buttons {
+            width: 100px;
+            height: 100px;
+            position: relative;
+        }
+        .action-button {
+            position: absolute;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: white;
+            font-weight: bold;
+            font-size: 18px;
+        }
+        .button-x { top: 0; left: 30px; background-color: #00C3E3; }
+        .button-a { bottom: 0; left: 30px; background-color: #FF1A1A; }
+        .button-b { right: 0; top: 30px; background-color: #1EBC61; }
+        .button-y { left: 0; top: 30px; background-color: #FFDA00; color: #333; }
+
+        .joy-con-button {
+            width: 60px;
+            height: 20px;
+            background-color: #333;
+            border-radius: 10px;
+        }
+        .analog-stick {
+            width: 60px;
+            height: 60px;
+            background-color: #333;
+            border-radius: 50%;
+            position: relative;
+        }
+        .analog-stick::after {
+            content: '';
+            position: absolute;
+            width: 40px;
+            height: 40px;
+            background-color: #555;
+            border-radius: 50%;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+        }
+        .home-button {
+            width: 40px;
+            height: 40px;
+            background-color: #333;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: white;
+            font-size: 24px;
+        }
+        .screenshot-button {
+            width: 40px;
+            height: 40px;
+            background-color: #333;
+            border-radius: 5px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: white;
+            font-size: 24px;
+        }
+
+        /* Estilos da tela e menu */
+        .header {
+            height: 80px;
+            background: rgba(255,255,255,0.15);
+            border-radius: 15px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 20px;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 12px 0 rgba(0,0,0,0.04);
+            backdrop-filter: blur(2px);
+        }
+        .user-profile { 
+            display: flex; 
+            align-items: center; 
+        }
+        .avatar {
+            width: 50px;
+            height: 50px;
+            background-color: transparent;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-right: 15px;
+            color: white;
+            font-size: 20px;
+            background-image: url('https://i.imgur.com/fISddwr.png');
+            background-size: cover;
+            background-position: center;
+        }
+        .user-info { color: #1a1a1a; }
+    .zorin-blue { color: #fff !important; }
+    .games-red { color: #fff !important; }
+        .user-name { 
+            font-size: 28px; 
+            font-weight: bold; 
+            font-family: 'Russo One', sans-serif; 
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .logo {
+            width: 40px;
+            height: 40px;
+        }
+        .user-status { font-size: 14px; color: #555; }
+        .system-icons { display: flex; gap: 20px; color: #1a1a1a; font-size: 24px; }
+        
+        .games-container { 
+            flex: 1; 
+            overflow-y: auto; 
+            display: block;
+            background: rgba(255,255,255,0.15);
+            border-radius: 15px;
+            padding: 20px;
+            box-shadow: 0 2px 12px 0 rgba(0,0,0,0.04);
+            backdrop-filter: blur(2px);
+        }
+        .games-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            padding: 10px;
+            background: transparent;
+        }
+        
+        .games-container { 
+            flex: 1; 
+            overflow-y: auto; 
+            display: block;
+            background: rgba(255,255,255,0.15);
+            border-radius: 15px;
+            padding: 20px;
+            box-shadow: 0 2px 12px 0 rgba(0,0,0,0.04);
+            backdrop-filter: blur(2px);
+        }
+        .game-item {
+            background: none;
+            border-radius: 0;
+            height: 260px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+            overflow: visible;
+            box-shadow: none;
+        }
+        .game-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
+        }
+        .game-icon {
+            width: 240px;
+            height: 240px;
+            background: none;
+            border-radius: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-bottom: 15px;
+            font-size: 40px;
+            color: #1a1a1a;
+            overflow: visible;
+        }
+        .game-icon img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            border-radius: 32px;
+            background: none;
+            box-shadow: none;
+        }
+        .game-title {
+            color: #1a1a1a;
+            font-size: 2.2rem;
+            font-weight: bold;
+            text-align: center;
+            padding: 0 10px;
+            letter-spacing: 1.5px;
+        }
+        
+        .nav-menu {
+            height: 80px;
+            background: rgba(255,255,255,0.15);
+            border-radius: 15px;
+            margin-top: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 40px;
+            box-shadow: 0 2px 12px 0 rgba(0,0,0,0.04);
+            backdrop-filter: blur(2px);
+        }
+        .nav-item {
+            color: #1a1a1a;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            cursor: pointer;
+            opacity: 0.7;
+            transition: opacity 0.2s;
+        }
+        .nav-item.active { opacity: 1; }
+        .nav-item i { font-size: 24px; margin-bottom: 5px; color: #1a1a1a; }
+        .nav-item-label { font-size: 12px; }
+
+        .message-box {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background-color: rgba(0, 0, 0, 0.8);
+            color: white;
+            padding: 15px 30px;
+            border-radius: 10px;
+            font-size: 1.2rem;
+            text-align: center;
+            z-index: 999;
+            opacity: 0;
+            transition: opacity 0.3s ease-in-out;
+            pointer-events: none;
+        }
+        .message-box.active {
+            opacity: 1;
+        }
+
+        .modal {
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background: rgba(0,0,0,0.7);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            color: white;
+            font-size: 24px;
+            font-weight: bold;
+            z-index: 1000;
+        }
+        .modal.active { display: flex; }
+
+        @media (max-width: 768px) {
+            .switch-container {
+                flex-direction: column;
+                height: auto;
+                padding: 10px;
+            }
+            .joy-con-left, .joy-con-right {
+                width: 100%;
+                height: 100px;
+                flex-direction: row;
+                justify-content: space-around;
+                border-radius: 10px;
+            }
+            .joy-con-left { border-radius: 10px 10px 0 0; }
+            .joy-con-right { border-radius: 0 0 10px 10px; }
+            .switch-screen {
+                width: 100%;
+                height: 50vh;
+                border: none;
+                border-radius: 0;
+            }
+            .dpad-button, .action-button { width: 30px; height: 30px; font-size: 16px; }
+            .dpad { width: 80px; height: 80px; }
+            .action-buttons { width: 80px; height: 80px; }
+            .button-x { top: 0; left: 25px; }
+            .button-a { bottom: 0; left: 25px; }
+            .button-b { right: 0; top: 25px; }
+            .button-y { left: 0; top: 25px; }
+            .joy-con-spacer { display: none; }
+        }
+
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #222; border-radius: 10px; }
+        ::-webkit-scrollbar-thumb { background: #555; border-radius: 10px; }
+        ::-webkit-scrollbar-thumb:hover { background: #777; }
+        
+        /* Estilos dos jogos */
+        .game-screen {
+            display: none;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            width: 100%;
+            height: 100%;
+            position: absolute;
+            top: 0;
+            left: 0;
+            padding: 20px;
+            transition: all 0.5s ease-in-out;
+        }
+        
+        /* Jogo da Forca */
+        #hangman-game {
+            background-color: #228B22; /* Fundo verde */
+            border: 8px solid #8B4513; /* Bordas marrons */
+            color: #fff;
+            border-radius: 16px;
+        }
+        #hangman-game h2 { margin-bottom: 20px; text-shadow: 2px 2px 4px #000; }
+        #hangman-game .hangman-figure { 
+            font-size: 1.5rem; 
+            white-space: pre; 
+            margin-bottom: 0; 
+            font-family: monospace; 
+            color: #fff; 
+            text-shadow: 2px 2px 4px #000;
+        }
+        #hangman-game .hangman-display { 
+            font-size: 2rem; 
+            letter-spacing: 5px; 
+            margin-bottom: 20px; 
+            color: #fff; 
+            font-family: 'Russo One', sans-serif;
+            text-shadow: 2px 2px 4px #000;
+        }
+        #hangman-game .keyboard { 
+            display: grid;
+            grid-template-columns: repeat(6, 1fr);
+            grid-template-rows: repeat(5, 1fr);
+            justify-items: center;
+            align-items: center;
+            gap: 8px;
+            background: rgba(255,255,255,0.1);
+            padding: 32px 12px;
+            border-radius: 18px;
+        }
+        #hangman-game .keyboard button {
+            background-color: #00C3E3;
+            color: white;
+            border: none;
+            padding: 18px 32px;
+            font-size: 1.6rem;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: background-color 0.2s, transform 0.1s;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.18);
+        }
+        #hangman-game .keyboard button:hover {
+            background-color: #0099b2;
+            transform: translateY(-2px);
+        }
+        #hangman-game .keyboard button:disabled { background-color: #555; cursor: not-allowed; box-shadow: none; }
+        #hangman-game .result-message { 
+            font-size: 1.2rem; 
+            font-weight: bold; 
+            margin-top: 20px; 
+            color: #fff; 
+            text-shadow: 2px 2px 4px #000;
+        }
+
+        /* Jogo da Velha */
+        #tictactoe-game {
+            background-image:
+                url('https://www.transparenttextures.com/patterns/wood.png'),
+                linear-gradient(135deg, #deb887 80%, #a0522d 100%);
+            background-size: 400px 400px, cover;
+            background-repeat: repeat, no-repeat;
+            background-position: center;
+            border: 16px solid #8B4513;
+            border-radius: 0;
+            box-shadow: 0 8px 32px 0 rgba(139,69,19,0.35);
+        }
+        #tictactoe-game h2 { color: #fff; margin-bottom: 20px; text-shadow: 2px 2px 4px #000; }
+        #tictactoe-game .board {
+            display: grid;
+            grid-template-columns: repeat(3, 110px);
+            grid-template-rows: repeat(3, 110px);
+            gap: 14px;
+            background: rgba(222,184,135,0.55);
+            padding: 24px;
+            border-radius: 12px;
+            box-shadow: 0 4px 24px 0 rgba(139,69,19,0.18);
+            z-index: 10;
+        }
+        #tictactoe-game .cell {
+            background: linear-gradient(135deg, #e3c08b 60%, #b8860b 100%);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 3.2rem;
+            cursor: pointer;
+            transition: background 0.2s, transform 0.2s, box-shadow 0.2s;
+            border-radius: 8px;
+            user-select: none;
+            box-shadow: 0 2px 12px 0 rgba(139,69,19,0.22), 0 1px 0 #fff inset;
+            border: 2px solid #8B4513;
+        }
+        #tictactoe-game .cell:hover { background-color: #ddd; transform: scale(1.05); }
+        #tictactoe-game .cell.x { color: #FF4554; }
+        #tictactoe-game .cell.o { color: #00C3E3; }
+        #tictactoe-game .status { font-size: 1.5rem; margin-top: 20px; font-weight: bold; color: #fff; text-shadow: 2px 2px 4px #000; z-index: 10; }
+        #tictactoe-game .reset-btn {
+            background-color: #FF1A1A;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            margin-top: 15px;
+            transition: transform 0.2s, box-shadow 0.2s;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.3);
+            z-index: 10;
+        }
+        #tictactoe-game .reset-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 10px rgba(0,0,0,0.4);
+        }
+        .tictactoe-options {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+        .tictactoe-options button {
+            background-color: #00C3E3;
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            font-size: 1rem;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: transform 0.2s, background-color 0.2s;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.3);
+        }
+        .tictactoe-options button:hover {
+            transform: translateY(-2px);
+            background-color: #0099b2;
+        }
+        .difficulty-options {
+            display: none;
+            flex-direction: column;
+            gap: 10px;
+            margin-top: 10px;
+        }
+        .difficulty-options button {
+            background-color: #4CAF50;
+        }
+        .difficulty-options button:hover {
+            background-color: #45a049;
+        }
+
+
+        /* Jogo da Memória */
+        #memory-game {
+            background-image:
+                linear-gradient(rgba(255,255,255,0.85), rgba(0,195,227,0.15)),
+                url('https://images.unsplash.com/photo-1519389950473-47ba0277781c?auto=format&fit=crop&w=800&q=80');
+            background-size: cover;
+            background-position: center;
+            border: 8px solid #111;
+            border-radius: 0;
+            color: #fff;
+        }
+        #memory-game h2 { margin-bottom: 20px; text-shadow: 2px 2px 4px #000; }
+        #memory-game .grid {
+            display: grid;
+            grid-template-columns: repeat(4, 80px); /* Ajustado para um layout 4x6 */
+            grid-template-rows: repeat(6, 80px);
+            gap: 10px;
+            perspective: 1000px;
+        }
+        #memory-game .card {
+            width: 100%;
+            height: 100%;
+            position: relative;
+            transform-style: preserve-3d;
+            transition: transform 0.6s;
+            cursor: pointer;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+            border-radius: 8px;
+        }
+        #memory-game .card.flipped { transform: rotateY(180deg); }
+        #memory-game .card .front, #memory-game .card .back {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            backface-visibility: hidden;
+            border-radius: 8px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 2rem;
+        }
+    
+        #memory-game .card .back {
+            background-color: #8000ff;
+            background-image: url('https://images.unsplash.com/photo-1519389950473-47ba0277781c?auto=format&fit=crop&w=400&q=80');
+            background-size: cover;
+            background-blend-mode: multiply;
+            color: white;
+            font-size: 2.5rem;
+        }
+        #memory-game .card .front {
+            background-color: #8000ff;
+            background-image: url('https://images.unsplash.com/photo-1519389950473-47ba0277781c?auto=format&fit=crop&w=400&q=80');
+            background-size: cover;
+            background-blend-mode: multiply;
+            color: #333;
+            transform: rotateY(180deg);
+        }
+        #memory-game .card.matched .front, #memory-game .card.matched .back {
+            opacity: 0.5;
+        }
+
+        /* Jogo do Ball Runner */
+        #ball-runner-game {
+            background-color: #f7f7f7; /* Fundo sólido */
+            overflow: hidden;
+            border-radius: 10px;
+            box-shadow: 0 0 20px rgba(0,0,0,0.5);
+            position: relative;
+        }
+        #ball-runner-game h2 { color: #1a1a1a; position: absolute; top: 20px; left: 20px; z-index: 10; }
+        #ball-runner-game .game-content {
+            width: 100%;
+            height: 100%;
+            background-color: transparent;
+            background-repeat: repeat-x;
+            background-size: auto 100%;
+            animation: none;
+            position: relative;
+        }
+        #ball-runner-game #game-canvas { 
+            background-color: transparent; 
+            border-radius: 10px; 
+            position: absolute;
+            top: 0; left: 0;
+            z-index: 1;
+        }
+        #ball-runner-game .score-display {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            font-size: 1.5rem;
+            color: #1a1a1a; /* Cor ajustada para o novo fundo */
+            font-family: 'Russo One', sans-serif;
+            z-index: 10;
+        }
+        #ball-runner-game .start-button {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background-color: #4CAF50;
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            font-size: 1.2rem;
+            border-radius: 8px;
+            cursor: pointer;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.3);
+            transition: background-color 0.2s;
+            z-index: 20;
+        }
+        #ball-runner-game .start-button:hover {
+            background-color: #45a049;
+        }
+        #ball-runner-game .instructions {
+            position: absolute;
+            top: 60%;
+            left: 50%;
+            transform: translateX(-50%);
+            color: #555;
+            font-size: 1rem;
+            text-align: center;
+            z-index: 20;
+            white-space: nowrap;
+        }
+
+        .ball-selector {
+            position: absolute;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 10px;
+            z-index: 20;
+        }
+        .ball-selector button {
+            background-color: #fff;
+            border: 2px solid #ccc;
+            border-radius: 50%;
+            width: 50px;
+            height: 50px;
+            font-size: 1.5rem;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.2);
+            padding: 0;
+            overflow: hidden;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        .ball-selector button img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 50%;
+        }
+        .ball-selector button:hover {
+            transform: scale(1.1);
+            box-shadow: 0 6px 10px rgba(0,0,0,0.3);
+        }
+        .ball-selector button.active {
+            border-color: #007bff;
+            transform: scale(1.1);
+        }
+        
+        /* Jogo de Quiz */
+        #quiz-game { 
+            background-image: linear-gradient(to top, #0c0c0c, #FFDA00);
+            text-align: center; 
+        }
+        #quiz-game .quiz-container {
+            background-color: rgba(255, 255, 255, 0.9);
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+            max-width: 600px;
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        #quiz-game h2 { margin-bottom: 20px; color: #333; }
+        #quiz-game #question-text { font-size: 1.5rem; margin-bottom: 20px; color: #333; }
+        #quiz-game .options { display: flex; flex-direction: column; gap: 10px; width: 100%; }
+        #quiz-game .options button {
+            padding: 15px;
+            font-size: 1rem;
+            border: 2px solid transparent;
+            background-color: #f9f9f9;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: background-color 0.3s, transform 0.2s, border-color 0.3s;
+        }
+        #quiz-game .options button:hover { background-color: #e0e0e0; transform: translateY(-2px); }
+        #quiz-game .options button.correct { background-color: #d4edda; border-color: #c3e6cb; }
+        #quiz-game .options button.wrong { background-color: #f8d7da; border-color: #f5c6cb; }
+        #quiz-game #result { margin-top: 20px; font-weight: bold; }
+        #quiz-game #next-btn {
+            background-color: #00C3E3;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            margin-top: 20px;
+            transition: transform 0.2s, box-shadow 0.2s;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.3);
+        }
+        #quiz-game #next-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 10px rgba(0,0,0,0.4);
+        }
+
+        /* Jogo de Digitação */
+        #typing-game { 
+            background-color: #f0f4f8; /* Fundo sólido */
+            color: #333;
+        }
+        #typing-game h2 { margin-bottom: 20px; color: #2d3748; }
+        #typing-game .stats {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            font-size: 1.2rem;
+            margin-bottom: 20px;
+            color: #718096;
+        }
+        #typing-game .stats span {
+            font-weight: bold;
+            color: #4a5568;
+            font-family: 'Russo One', sans-serif;
+        }
+        #typing-game .text-display {
+            background-color: #fff;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+            max-width: 800px;
+            line-height: 1.6;
+            margin-bottom: 20px;
+            text-align: left;
+        }
+        #typing-game .text-display span { transition: color 0.1s; }
+        #typing-game .text-display span.correct { color: #2f855a; }
+        #typing-game .text-display span.incorrect { background-color: #e53e3e; color: white; text-decoration: none; }
+        #typing-game #typing-input {
+            width: 80%;
+            padding: 15px;
+            font-size: 1rem;
+            border-radius: 8px;
+            border: 2px solid #a0aec0;
+            background-color: #fff;
+            color: #1a202c;
+            transition: border-color 0.2s, box-shadow 0.2s;
+        }
+        #typing-game #typing-input:focus {
+            outline: none;
+            border-color: #4c51bf;
+            box-shadow: 0 0 0 3px rgba(76, 81, 191, 0.5);
+        }
